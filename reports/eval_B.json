@@ -1,0 +1,327 @@
+{
+  "run": "B",
+  "config": {
+    "semantic": "minilm",
+    "w_kw": 0.5,
+    "w_sem": 0.5,
+    "bonus_exact_code": 0.3,
+    "bonus_exact_name": 0.2,
+    "bonus_agree": 0.1,
+    "agree_top_k": 5,
+    "sem_scale_floor": 0.3,
+    "tau": 0.75,
+    "delta": 0.15,
+    "floor": 0.2,
+    "max_options": 5
+  },
+  "git": "13f3037",
+  "top1": 18,
+  "total": 20,
+  "failing": [
+    "rust loosener can",
+    "dynabolt"
+  ],
+  "auto_selected": 9,
+  "auto_selected_wrong": [],
+  "needs_clarification": 11,
+  "clarification_contains_expected": 9,
+  "no_results": [],
+  "per_query": [
+    {
+      "query": "hex bolt m12 50",
+      "expected": "P-0001",
+      "got": "P-0001",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "margin_too_small",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0001:1.100",
+        "P-0002:1.087",
+        "P-0003:0.825"
+      ]
+    },
+    {
+      "query": "FST-HB-M12X50",
+      "expected": "P-0001",
+      "got": "P-0001",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0001:1.400",
+        "P-0002:1.072",
+        "P-0003:0.812"
+      ]
+    },
+    {
+      "query": "18 watt led panel",
+      "expected": "P-0032",
+      "got": "P-0032",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0032:1.100",
+        "P-0033:0.830",
+        "P-0031:0.231"
+      ]
+    },
+    {
+      "query": "heavy duty galvanised hex bolt m12",
+      "expected": "P-0002",
+      "got": "P-0002",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "margin_too_small",
+      "confidence": 0.8,
+      "expected_in_options": true,
+      "top3": [
+        "P-0002:0.800",
+        "P-0001:0.776",
+        "P-0003:0.704"
+      ]
+    },
+    {
+      "query": "CBL-PVC-25",
+      "expected": "P-0011",
+      "got": "P-0011",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0011:1.398",
+        "P-0012:1.100",
+        "P-0059:0.953"
+      ]
+    },
+    {
+      "query": "mcb 63 amp c curve",
+      "expected": "P-0024",
+      "got": "P-0024",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0024:1.100",
+        "P-0023:0.870",
+        "P-0025:0.723"
+      ]
+    },
+    {
+      "query": "armoured cable 6mm",
+      "expected": "P-0022",
+      "got": "P-0022",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0022:1.100",
+        "P-0013:0.858",
+        "P-0011:0.516"
+      ]
+    },
+    {
+      "query": "brass cable gland pg16",
+      "expected": "P-0018",
+      "got": "P-0018",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "margin_too_small",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0018:1.034",
+        "P-0017:0.976",
+        "P-0010:0.417"
+      ]
+    },
+    {
+      "query": "TORQMAX",
+      "expected": "P-0043",
+      "got": "P-0043",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "code_name_conflict",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0043:1.177",
+        "P-0042:1.300"
+      ]
+    },
+    {
+      "query": "wd40",
+      "expected": "P-0055",
+      "got": "P-0055",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 0.961,
+      "expected_in_options": true,
+      "top3": [
+        "P-0055:0.961",
+        "P-0048:0.370",
+        "P-0035:0.363"
+      ]
+    },
+    {
+      "query": "elcb",
+      "expected": "P-0026",
+      "got": "P-0026",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.5,
+      "expected_in_options": true,
+      "top3": [
+        "P-0026:0.500",
+        "P-0015:0.444",
+        "0090012:0.373"
+      ]
+    },
+    {
+      "query": "hard hat with vents",
+      "expected": "P-0049",
+      "got": "P-0049",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.5,
+      "expected_in_options": true,
+      "top3": [
+        "P-0049:0.500",
+        "P-0048:0.305",
+        "P-0061:0.291"
+      ]
+    },
+    {
+      "query": "rust loosener can",
+      "expected": "P-0055",
+      "got": "P-0043",
+      "pass": false,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.5,
+      "expected_in_options": false,
+      "top3": [
+        "P-0043:0.500",
+        "P-0005:0.494",
+        "P-0039:0.458"
+      ]
+    },
+    {
+      "query": "disposable hand protection",
+      "expected": "P-0050",
+      "got": "P-0050",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.5,
+      "expected_in_options": true,
+      "top3": [
+        "P-0050:0.500",
+        "P-0029:0.434",
+        "P-0039:0.396"
+      ]
+    },
+    {
+      "query": "fluorescent worker jacket",
+      "expected": "P-0052",
+      "got": "P-0052",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.5,
+      "expected_in_options": true,
+      "top3": [
+        "P-0052:0.500",
+        "P-0037:0.394",
+        "P-0048:0.384"
+      ]
+    },
+    {
+      "query": "spike arrestor for switchboard",
+      "expected": "P-0029",
+      "got": "P-0029",
+      "pass": true,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.5,
+      "expected_in_options": true,
+      "top3": [
+        "P-0029:0.500",
+        "P-0025:0.411",
+        "P-0031:0.400"
+      ]
+    },
+    {
+      "query": "dynabolt",
+      "expected": "P-0007",
+      "got": "P-0043",
+      "pass": false,
+      "status": "needs_clarification",
+      "reason": "below_tau",
+      "confidence": 0.422,
+      "expected_in_options": false,
+      "top3": [
+        "P-0043:0.422",
+        "P-0001:0.400",
+        "P-0003:0.399"
+      ]
+    },
+    {
+      "query": "tape measure 5m",
+      "expected": "P-0041",
+      "got": "P-0041",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 0.912,
+      "expected_in_options": true,
+      "top3": [
+        "P-0041:0.912",
+        "P-0057:0.438",
+        "P-0058:0.240"
+      ]
+    },
+    {
+      "query": "8 way distribution board",
+      "expected": "P-0028",
+      "got": "P-0028",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 1.0,
+      "expected_in_options": true,
+      "top3": [
+        "P-0028:1.100",
+        "P-0038:0.382"
+      ]
+    },
+    {
+      "query": "steel toe boots size 7",
+      "expected": "P-0053",
+      "got": "P-0053",
+      "pass": true,
+      "status": "auto_selected",
+      "reason": "confident",
+      "confidence": 0.882,
+      "expected_in_options": true,
+      "top3": [
+        "P-0053:0.882"
+      ]
+    }
+  ]
+}

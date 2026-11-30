@@ -1,0 +1,245 @@
+{
+  "run": "baseline",
+  "config": null,
+  "git": "13f3037",
+  "top1": 10,
+  "total": 20,
+  "failing": [
+    "armoured cable 6mm",
+    "TORQMAX",
+    "wd40",
+    "elcb",
+    "hard hat with vents",
+    "rust loosener can",
+    "disposable hand protection",
+    "fluorescent worker jacket",
+    "spike arrestor for switchboard",
+    "dynabolt"
+  ],
+  "auto_selected": 0,
+  "auto_selected_wrong": [],
+  "needs_clarification": 0,
+  "clarification_contains_expected": 0,
+  "no_results": [],
+  "per_query": [
+    {
+      "query": "hex bolt m12 50",
+      "expected": "P-0001",
+      "got": "P-0001",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0001",
+        "P-0002",
+        "P-0003"
+      ]
+    },
+    {
+      "query": "FST-HB-M12X50",
+      "expected": "P-0001",
+      "got": "P-0001",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0001",
+        "P-0002",
+        "P-0003"
+      ]
+    },
+    {
+      "query": "18 watt led panel",
+      "expected": "P-0032",
+      "got": "P-0032",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0032",
+        "P-0033",
+        "P-0014"
+      ]
+    },
+    {
+      "query": "heavy duty galvanised hex bolt m12",
+      "expected": "P-0002",
+      "got": "P-0002",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0002",
+        "P-0001",
+        "P-0009"
+      ]
+    },
+    {
+      "query": "CBL-PVC-25",
+      "expected": "P-0011",
+      "got": "P-0011",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0011",
+        "P-0012",
+        "P-0020"
+      ]
+    },
+    {
+      "query": "mcb 63 amp c curve",
+      "expected": "P-0024",
+      "got": "P-0024",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0024",
+        "P-0023",
+        "P-0025"
+      ]
+    },
+    {
+      "query": "armoured cable 6mm",
+      "expected": "P-0022",
+      "got": "P-0013",
+      "pass": false,
+      "status": null,
+      "top3": [
+        "P-0013",
+        "P-0022",
+        "P-0010"
+      ]
+    },
+    {
+      "query": "brass cable gland pg16",
+      "expected": "P-0018",
+      "got": "P-0018",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0018",
+        "P-0017",
+        "P-0010"
+      ]
+    },
+    {
+      "query": "TORQMAX",
+      "expected": "P-0043",
+      "got": "P-0042",
+      "pass": false,
+      "status": null,
+      "top3": [
+        "P-0042",
+        "P-0043"
+      ]
+    },
+    {
+      "query": "wd40",
+      "expected": "P-0055",
+      "got": null,
+      "pass": false,
+      "status": null,
+      "top3": []
+    },
+    {
+      "query": "elcb",
+      "expected": "P-0026",
+      "got": null,
+      "pass": false,
+      "status": null,
+      "top3": []
+    },
+    {
+      "query": "hard hat with vents",
+      "expected": "P-0049",
+      "got": "P-0016",
+      "pass": false,
+      "status": null,
+      "top3": [
+        "P-0016",
+        "P-0020",
+        "P-0028"
+      ]
+    },
+    {
+      "query": "rust loosener can",
+      "expected": "P-0055",
+      "got": "P-0061",
+      "pass": false,
+      "status": null,
+      "top3": [
+        "P-0061"
+      ]
+    },
+    {
+      "query": "disposable hand protection",
+      "expected": "P-0050",
+      "got": "P-0029",
+      "pass": false,
+      "status": null,
+      "top3": [
+        "P-0029"
+      ]
+    },
+    {
+      "query": "fluorescent worker jacket",
+      "expected": "P-0052",
+      "got": null,
+      "pass": false,
+      "status": null,
+      "top3": []
+    },
+    {
+      "query": "spike arrestor for switchboard",
+      "expected": "P-0029",
+      "got": "P-0002",
+      "pass": false,
+      "status": null,
+      "top3": [
+        "P-0002",
+        "P-0007",
+        "P-0009"
+      ]
+    },
+    {
+      "query": "dynabolt",
+      "expected": "P-0007",
+      "got": null,
+      "pass": false,
+      "status": null,
+      "top3": []
+    },
+    {
+      "query": "tape measure 5m",
+      "expected": "P-0041",
+      "got": "P-0041",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0041",
+        "P-0052",
+        "P-0057"
+      ]
+    },
+    {
+      "query": "8 way distribution board",
+      "expected": "P-0028",
+      "got": "P-0028",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0028",
+        "P-0004",
+        "P-0029"
+      ]
+    },
+    {
+      "query": "steel toe boots size 7",
+      "expected": "P-0053",
+      "got": "P-0053",
+      "pass": true,
+      "status": null,
+      "top3": [
+        "P-0053",
+        "P-0013",
+        "P-0022"
+      ]
+    }
+  ]
+}
