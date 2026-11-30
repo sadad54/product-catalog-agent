@@ -17,7 +17,7 @@ pip install -r requirements.txt
 cp .env.example .env                 # then add one API key (see below)
 ```
 
-**Model:** any tool-calling chat model that `init_chat_model` supports, set with `CATALOG_AGENT_MODEL=<provider>:<model>` in `.env`. The demo used Google's free Gemini tier: a key from aistudio.google.com, no card needed. Anthropic and OpenAI work too.
+**Model:** any tool-calling chat model that `init_chat_model` supports, set with `CATALOG_AGENT_MODEL=<provider>:<model>` in `.env`. The demo transcripts used OpenAI's GPT-4.1 through GitHub Models (`github:openai/gpt-4.1`), which is free with a GitHub account: create a token with the "Models: read" permission and set `GITHUB_TOKEN`. Gemini, Anthropic and OpenAI keys work too; see `.env.example`.
 **Search backend:** `SEMANTIC_BACKEND=minilm` (default; downloads `all-MiniLM-L6-v2`, about 90 MB, on first run) or `tfidf` (no torch needed; 14/20 instead of 18/20).
 
 ## Run

@@ -60,13 +60,30 @@ Style: brief and concrete. Show prices as "MYR 12.00 per PCS".
 MODEL_TIMEOUT_S = 90
 MODEL_MAX_RETRIES = 2
 
+# GitHub Models: free, rate-limited access to OpenAI (and other) models through
+# an OpenAI-compatible endpoint, authenticated with a GitHub token.
+GITHUB_PREFIX = "github:"
+GITHUB_MODELS_URL = "https://models.github.ai/inference"
+
 
 def load_model(spec: str | None = None) -> BaseChatModel:
-    """Bounded timeout and retries: when a provider is overloaded (seen with
+    """``spec`` is ``"<provider>:<model>"`` as init_chat_model takes it, plus
+    ``"github:<publisher>/<model>"`` for GitHub Models.
+
+    Bounded timeout and retries: when a provider is overloaded (seen with
     Gemini's free tier: 503/504s), fail in minutes with a clear error instead
     of retrying silently for ten."""
     spec = spec or os.getenv("CATALOG_AGENT_MODEL", DEFAULT_MODEL)
-    return init_chat_model(spec, temperature=0, timeout=MODEL_TIMEOUT_S, max_retries=MODEL_MAX_RETRIES)
+    settings = dict(temperature=0, timeout=MODEL_TIMEOUT_S, max_retries=MODEL_MAX_RETRIES)
+    if spec.startswith(GITHUB_PREFIX):
+        token = os.getenv("GITHUB_TOKEN")
+        if not token:
+            raise RuntimeError("GitHub Models needs GITHUB_TOKEN (a token with the 'models' permission) in .env")
+        return init_chat_model(
+            spec.removeprefix(GITHUB_PREFIX), model_provider="openai",
+            base_url=GITHUB_MODELS_URL, api_key=token, **settings,
+        )
+    return init_chat_model(spec, **settings)
 
 
 def build_engine(catalog: CatalogClient, backend: str | None = None) -> HybridSearchEngine:
