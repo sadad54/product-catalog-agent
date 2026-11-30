@@ -36,6 +36,9 @@ from langchain_core.messages import AIMessage, AnyMessage, ToolMessage
 logger = logging.getLogger("catalog_agent")
 
 SEARCH_TOOL = "search_products"
+# ``name`` on AIMessages the middleware wrote itself, so transcripts can show
+# which replies came from code and which from the model.
+RENDERED_BY = "clarification_renderer"
 
 
 # --------------------------------------------------------------------------- helpers
@@ -121,7 +124,8 @@ class CatalogContextMiddleware(AgentMiddleware):
         if not data or data.get("status") != "needs_clarification":
             return None
         logger.info("clarification rendered from tool output (model call skipped)")
-        return ModelResponse(result=[AIMessage(content=render_clarification(data))])
+        msg = AIMessage(content=render_clarification(data), name=RENDERED_BY)
+        return ModelResponse(result=[msg])
 
     def _prepare(self, request: ModelRequest) -> ModelRequest:
         prompt = f"{request.system_prompt or ''}\n\n{context_block(request.state)}".strip()

@@ -109,3 +109,15 @@ async def test_threads_are_isolated(make_agent):
     await say(agent, "add CBL-PVC-25", thread="a")
     r = await say(agent, "show shortlist", thread="b")
     assert tool_payloads(r, "get_shortlist")[-1]["status"] == "empty"
+
+
+async def test_transcript_rendering_marks_middleware_replies(make_agent):
+    from app.transcript import render_turn
+
+    agent, _ = make_agent([ai_tools(call("search_products", "1", query="cable gland pg16"))])
+    r = await say(agent, "I need a cable gland pg16")
+    md = render_turn(r["messages"])
+    assert "**User:** I need a cable gland pg16" in md
+    assert 'tool call: `search_products(query="cable gland pg16")`' in md
+    assert "result: needs_clarification (1=P-0018, 2=P-0017" in md
+    assert "rendered by middleware" in md
