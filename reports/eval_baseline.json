@@ -1,7 +1,7 @@
 {
   "run": "baseline",
   "config": null,
-  "git": "bc2efa3",
+  "git": "98cc582",
   "top1": 10,
   "total": 20,
   "failing": [

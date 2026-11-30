@@ -14,7 +14,7 @@
     "floor": 0.2,
     "max_options": 5
   },
-  "git": "bc2efa3",
+  "git": "98cc582",
   "top1": 14,
   "total": 20,
   "failing": [
@@ -188,7 +188,7 @@
       "pass": false,
       "status": "no_results",
       "reason": "below_floor",
-      "confidence": 0.0,
+      "confidence": null,
       "expected_in_options": false,
       "top3": [
         "P-0059:0.046",
@@ -217,8 +217,8 @@
       "pass": false,
       "status": "no_results",
       "reason": "below_floor",
-      "confidence": 0.0,
-      "expected_in_options": true,
+      "confidence": null,
+      "expected_in_options": false,
       "top3": [
         "P-0061:0.078",
         "P-0055:0.045",
@@ -247,7 +247,7 @@
       "pass": false,
       "status": "no_results",
       "reason": "below_floor",
-      "confidence": 0.0,
+      "confidence": null,
       "expected_in_options": false,
       "top3": [
         "P-0031:0.159",

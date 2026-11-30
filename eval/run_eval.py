@@ -5,9 +5,13 @@
 
 Runs:
   baseline  CatalogService.search(q, limit=1)   -- the kit's own keyword ranker
-  A         HybridSearchEngine, SearchConfig(), TF-IDF semantic scorer
+  A         the agent's search_products tool, SearchConfig(), TF-IDF semantic scorer
   B         A + exactly ONE change: the semantic scorer becomes MiniLM
             embeddings. Weights, bonuses and thresholds are identical.
+
+A and B call the real search_products tool (as the agent does) and read top-1
+from its payload: the auto-selected product, or option 1 of a clarification.
+The engine is queried separately only for the diagnostic score columns.
 
 Top-1 accuracy alone hides the costly error, so each run also reports how
 many queries were auto-selected and how many of those auto-selects were wrong.
@@ -16,6 +20,7 @@ many queries were auto-selected and how many of those auto-selects were wrong.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import subprocess
 from dataclasses import asdict
@@ -25,6 +30,7 @@ from typing import Any
 from catalog import CatalogService
 from app.services.catalog_client import CatalogClient
 from app.services.search_engine import HybridSearchEngine, SearchResult, make_semantic_scorer
+from app.tools import build_tools
 
 ROOT = Path(__file__).resolve().parent.parent
 QUERIES = ROOT / "eval" / "queries.json"
@@ -62,16 +68,35 @@ def run_baseline(queries: list[dict[str, str]]) -> list[Row]:
     return rows
 
 
+async def _tool_payload(tool, query: str) -> dict[str, Any]:
+    """Invoke the tool the way ToolNode does and return the JSON it sends the model."""
+    out = await tool.ainvoke({"type": "tool_call", "id": "eval", "name": tool.name, "args": {"query": query}})
+    msg = out.update["messages"][0] if hasattr(out, "update") else out
+    return json.loads(msg.content)
+
+
 def run_engine(engine: HybridSearchEngine, queries: list[dict[str, str]]) -> list[Row]:
+    search = {t.name: t for t in build_tools(CatalogClient(), engine)}["search_products"]
+
+    async def all_payloads() -> list[dict[str, Any]]:
+        return [await _tool_payload(search, q["query"]) for q in queries]
+
     rows = []
-    for q in queries:
-        res: SearchResult = engine.search(q["query"])
-        got = res.top.id if res.top else None
+    for q, payload in zip(queries, asyncio.run(all_payloads())):
+        status = payload["status"]
+        if status == "auto_selected":
+            shown = [payload["product"]["id"]]
+        elif status == "needs_clarification":
+            shown = [o["id"] for o in payload["options"]]
+        else:
+            shown = []
+        got = shown[0] if shown else None
+        res: SearchResult = engine.search(q["query"])  # diagnostics only
         rows.append({
             "query": q["query"], "expected": q["expected_id"], "got": got,
-            "pass": got == q["expected_id"], "status": res.status, "reason": res.reason,
-            "confidence": res.confidence,
-            "expected_in_options": any(c.id == q["expected_id"] for c in res.candidates),
+            "pass": got == q["expected_id"], "status": status, "reason": res.reason,
+            "confidence": payload.get("confidence"),
+            "expected_in_options": q["expected_id"] in shown,
             "top3": [f"{c.id}:{c.score:.3f}" for c in res.candidates[:3]],
         })
     return rows
