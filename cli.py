@@ -32,7 +32,13 @@ async def chat(quiet: bool) -> None:
             break
         if not text:
             continue
-        result = await agent.ainvoke({"messages": [{"role": "user", "content": text}]}, config)
+        try:
+            result = await agent.ainvoke({"messages": [{"role": "user", "content": text}]}, config)
+        except Exception as exc:  # provider outage, quota, network: keep the session alive
+            print(f"\n[model call failed: {type(exc).__name__}: {str(exc)[:200]}]\n"
+                  "Your shortlist is kept. Try again, or set another CATALOG_AGENT_MODEL.\n")
+            seen = len((await agent.aget_state(config)).values.get("messages", []))
+            continue
         new = result["messages"][seen + 1:]  # skip echoing the user's own message
         seen = len(result["messages"])
         print(("\n" + new[-1].content if quiet else render_turn(new)) + "\n")
