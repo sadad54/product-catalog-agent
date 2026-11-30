@@ -210,8 +210,11 @@ def build_tools(catalog: CatalogClient, engine: HybridSearchEngine) -> list[Base
         payload = search_payload(res)
         if res.status == "no_results":
             return fit_payload(payload)
-        shown = [c.id for c in res.candidates]
-        selected = product_summary(catalog.get(res.top.id)) if res.status == "auto_selected" else None
+        # Only ids that appear in the payload count as "seen". On auto_selected
+        # the payload shows one product, so only that one may be added later.
+        auto = res.status == "auto_selected"
+        shown = [res.top.id] if auto else [c.id for c in res.candidates]
+        selected = product_summary(catalog.get(res.top.id)) if auto else None
         return reply(payload, tool_call_id, selected_product=selected, seen_product_ids=shown)
 
     @tool
