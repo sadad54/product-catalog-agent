@@ -26,7 +26,7 @@ cp .env.example .env                 # then add one API key (see below)
 |---|---|---|
 | chat | `python cli.py` (add `--log` for per-call latency/tokens) | yes |
 | eval (baseline, A, B, diff) | `python -m eval.run_eval` (add `--explore` for ablations) | no |
-| tests (153, about 3 s) | `pytest` | no |
+| tests (157, about 3 s) | `pytest` | no |
 | demo transcripts | `python -m demo.run_demo` | yes |
 
 ## Layout
