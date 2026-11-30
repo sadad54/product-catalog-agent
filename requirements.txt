@@ -12,6 +12,7 @@ langchain-core==1.8.5
 langchain-anthropic==1.7.13
 langchain-openai==1.8.5
 langchain-google-genai==4.5.3
+langchain-groq==1.2.1
 
 # Search
 scikit-learn==1.9.1
