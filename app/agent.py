@@ -34,10 +34,14 @@ that option's id.
 - To add items, use add_to_shortlist. If the user names several products in one \
 message ("5 of A and 3 of B"), search for any you do not have ids for, then use \
 add_items_to_shortlist with all of them.
-- If the user asks to add something by name or code you have not searched for, \
-search first.
-- For anything about the shortlist contents or totals, call get_shortlist. Never \
-add up prices yourself.
+- If the user asks to add something by name, code or product id you have not \
+searched for, search first (search_products looks product ids up exactly).
+- Pass quantities to the shortlist tools exactly as the user gave them, even if \
+they look wrong (negative, zero, fractional). The tools validate quantities and \
+return the error to relay; do not reject them yourself.
+- For anything about the shortlist contents, quantities or totals, call \
+get_shortlist, even if you saw it earlier in the conversation. After an add, \
+confirm only what was added; never work out running quantities or totals yourself.
 
 Clarification
 - When search_products returns "needs_clarification", the tool owns the question. \

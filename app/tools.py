@@ -38,6 +38,11 @@ MAX_QUANTITY = 10_000
 MAX_BATCH = 20
 _CENT = Decimal("0.01")
 
+# Queries shaped like a current-format id ("P-0046") that match no product get
+# product_not_found. Legacy ids are bare digits ("0090012"): those are looked up
+# exactly too, but a miss falls through to search, since "100" may be a rating.
+PRODUCT_ID_SHAPE = re.compile(r"\s*[Pp]-\d+\s*")
+
 CLARIFY_QUESTIONS = {
     "duplicate_code": "More than one product uses the code '{query}'. Which one do you mean?",
     "code_name_conflict": "'{query}' is the code of one product and the name of another. Which one do you mean?",
@@ -197,6 +202,20 @@ def build_tools(catalog: CatalogClient, engine: HybridSearchEngine) -> list[Base
         if not query or not query.strip():
             return fit_payload(error("empty_query", "The search query is empty.",
                                      "Ask the user what product they are looking for."))
+        # A product id is an exact lookup, not a fuzzy search: the scorers only
+        # see names and codes, so "P-0046" would otherwise return look-alikes.
+        try:
+            row = catalog.get(catalog.resolve_id(query))
+        except ProductNotFoundError:
+            row = None
+        if row is not None:
+            payload = {"status": "auto_selected", "confidence": 1.0, "matched_by": "product_id",
+                       "product": {**product_summary(row), "description": row["description"]}}
+            return reply(payload, tool_call_id, selected_product=product_summary(row),
+                         seen_product_ids=[row["id"]])
+        if PRODUCT_ID_SHAPE.fullmatch(query):
+            return fit_payload(error("product_not_found", f"No product has the id '{query.strip()}'.",
+                                     "Check the id with the user, or search by the product's name or code."))
         restrict = None
         if category:
             known = {c.casefold(): c for c in catalog.categories()}

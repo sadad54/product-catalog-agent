@@ -39,6 +39,23 @@ async def test_search_clarification_owns_the_question(tools):
     assert update["seen_product_ids"] == [o["id"] for o in payload["options"]]
 
 
+@pytest.mark.parametrize("query, expected", [("P-0046", "P-0046"), (" p-0046 ", "P-0046"),
+                                             ("0090012", "0090012")])
+async def test_search_by_product_id_is_an_exact_lookup(tools, query, expected):
+    """Regression: scorers only see names and codes, so "P-0046" used to
+    return five unrelated products (seen in a live demo run)."""
+    payload, update = await run_tool(tools["search_products"], query=query)
+    assert payload["status"] == "auto_selected" and payload["matched_by"] == "product_id"
+    assert payload["product"]["id"] == expected
+    assert update["seen_product_ids"] == [expected]
+
+
+async def test_search_for_an_unknown_product_id_is_not_found(tools):
+    payload, update = await run_tool(tools["search_products"], query="P-9999")
+    assert payload["status"] == "error" and payload["error_type"] == "product_not_found"
+    assert update == {}
+
+
 async def test_search_no_results_is_friendly_and_changes_no_state(tools):
     payload, update = await run_tool(tools["search_products"], query="xylophone")
     assert payload["status"] == "no_results" and payload["suggestions"] and payload["categories"]

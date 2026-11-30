@@ -35,7 +35,7 @@ SCENARIOS: dict[str, tuple[str, str, list[str]]] = {
         "Add 5 more metres of that PVC cable",
         "Show me my shortlist",
     ]),
-    "03": ("03_error_cases", "Error cases: product not found, invalid quantity, invented id", [
+    "03": ("03_error_cases", "Error cases: unknown product id, invalid quantity, then a valid id", [
         "Show me the details for product P-9999",
         "Add -3 of FST-HB-M12X50",
         "Add 4 of product P-0046 please",
