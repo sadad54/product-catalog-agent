@@ -16,7 +16,7 @@ score(p) = 0.5·kw(p) + 0.5·sem(p) + 0.30·[exact code] + 0.20·[exact name] + 
 
 **A property I chose on purpose:** with `w_sem=0.5`, a match with no keyword evidence peaks at 0.5 + 0.1 < TAU. **Paraphrase matches never auto-select; they always ask.** "hard hat with vents" puts the right helmet first and lets the user confirm.
 
-**Trade-off accepted.** I set TAU/DELTA so that wrong auto-selects are rare and extra questions are common: B auto-selects 9/20, all correct, and asks on 11. A wrong item on an order costs more than one more question. **When auto-select still goes wrong:**
+**Trade-off accepted.** I set TAU/DELTA so that wrong auto-selects are rare and extra questions are common: B auto-selects 9/20, all correct, and asks on 11. A wrong item on an order costs more than one more question. The cost shows on "brass cable gland pg16". The brass gland ranks first, but "brass" lives only in the description, so keyword scores tie (0.868 each) and the semantic lead, halved by `w_sem`, leaves a 0.058 margin. The agent asks even though the user already said which one. **When auto-select still goes wrong:**
 - a query that names only what twins share, when one twin happens to lead by more than 0.15;
 - an exact code that points at a junk row;
 - an item the catalog does not carry, whose nearest neighbour clears TAU through a spec token (e.g. "18W" on a different product type);
