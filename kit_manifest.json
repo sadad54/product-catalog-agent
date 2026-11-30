@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/aseriousco/product-catalog-kit",
+  "commit": "a9a321d",
+  "sha256": {
+    "catalog/__init__.py": "93908b42ac216c06edfd0604707980abbf882e56eef7edb8618da9753b1bcfb1",
+    "catalog/service.py": "1142959800d7f015db721505770db2dbb8e59cd422cea52d8b5edba15459e734",
+    "data/products.json": "9ca80e1e5c48bff839866b343a9400f66f459ae2481be95f865cb787fa2cbde1",
+    "eval/queries.json": "cb54994c9569b52b6e97a3aa3df9f58d5873fde0a37477b156586158effe3ea0"
+  }
+}

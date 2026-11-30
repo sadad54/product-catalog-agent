@@ -1,0 +1,4 @@
+# Vendored kit files are stored byte-for-byte; no line-ending conversion.
+catalog/** -text
+data/** -text
+eval/queries.json -text
