@@ -15,7 +15,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 11,
     "total": 20,
     "failing": [
@@ -350,7 +350,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 13,
     "total": 20,
     "failing": [
@@ -514,7 +514,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.182,
+        "confidence": 0.0,
         "expected_in_options": true,
         "top3": [
           "P-0055:0.182",
@@ -529,7 +529,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.092,
+        "confidence": 0.0,
         "expected_in_options": false,
         "top3": [
           "P-0059:0.092",
@@ -559,7 +559,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.157,
+        "confidence": 0.0,
         "expected_in_options": true,
         "top3": [
           "P-0061:0.157",
@@ -685,7 +685,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 14,
     "total": 20,
     "failing": [
@@ -857,7 +857,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.046,
+        "confidence": 0.0,
         "expected_in_options": false,
         "top3": [
           "P-0059:0.046",
@@ -886,7 +886,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.078,
+        "confidence": 0.0,
         "expected_in_options": true,
         "top3": [
           "P-0061:0.078",
@@ -916,7 +916,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.159,
+        "confidence": 0.0,
         "expected_in_options": false,
         "top3": [
           "P-0031:0.159",
@@ -1009,7 +1009,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 14,
     "total": 20,
     "failing": [
@@ -1183,7 +1183,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.046,
+        "confidence": 0.0,
         "expected_in_options": false,
         "top3": [
           "P-0059:0.046",
@@ -1212,7 +1212,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.078,
+        "confidence": 0.0,
         "expected_in_options": true,
         "top3": [
           "P-0061:0.078",
@@ -1242,7 +1242,7 @@
         "pass": false,
         "status": "no_results",
         "reason": "below_floor",
-        "confidence": 0.159,
+        "confidence": 0.0,
         "expected_in_options": false,
         "top3": [
           "P-0031:0.159",
@@ -1335,7 +1335,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 18,
     "total": 20,
     "failing": [
@@ -1666,7 +1666,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 18,
     "total": 20,
     "failing": [
@@ -1993,7 +1993,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": null,
+    "git": "bc2efa3",
     "top1": 18,
     "total": 20,
     "failing": [
