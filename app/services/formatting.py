@@ -2,7 +2,8 @@
 
 What gets dropped, in order, and why:
 
-1. A top-level ``description`` is cut at a sentence boundary and flagged
+1. The record's ``description`` (top level, or the auto-selected
+   ``product``) is cut at a sentence boundary and flagged
    (``description_truncated`` + ``description_full_length``). Descriptions are
    long free text (P-0061's is 3,635 chars); the fields people decide on --
    id, code, name, price, uom, stock -- are short and are never touched.
@@ -57,17 +58,20 @@ def fit_payload(payload: dict[str, Any], limit: int = MAX_TOOL_CHARS) -> dict[st
     if size(out) <= limit:
         return out
 
-    # 1. shorten the top-level description to whatever room is left
-    desc = out.get("description")
-    if isinstance(desc, str):
-        out["description_truncated"] = True
-        out["description_full_length"] = len(desc)
-        out["description"] = ""
+    # 1. shorten the record's description (top level, or under "product" for
+    #    an auto-selected search result) to whatever room is left
+    for record in (out, out.get("product")):
+        desc = record.get("description") if isinstance(record, dict) else None
+        if not isinstance(desc, str):
+            continue
+        record["description_truncated"] = True
+        record["description_full_length"] = len(desc)
+        record["description"] = ""
         room = limit - size(out)
         if room < _MIN_DESCRIPTION:
-            out.pop("description")
+            record.pop("description")
         else:
-            out["description"] = truncate_at_sentence(desc, room)
+            record["description"] = truncate_at_sentence(desc, room)
         if size(out) <= limit:
             return out
 
