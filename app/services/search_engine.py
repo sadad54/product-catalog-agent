@@ -93,7 +93,11 @@ class SearchResult:
 
     @property
     def top(self) -> Candidate | None:
-        return self.candidates[0] if self.candidates else None
+        """The chosen/leading product. None on no_results: there, ``candidates``
+        holds the best below-floor rows for diagnostics only."""
+        if self.status == "no_results" or not self.candidates:
+            return None
+        return self.candidates[0]
 
     @property
     def confidence(self) -> float:

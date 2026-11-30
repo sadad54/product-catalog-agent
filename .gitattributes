@@ -1,3 +1,6 @@
+
+# Keep our own files LF on every platform (vendored kit rules below win).
+* text=auto eol=lf
 # Vendored kit files are stored byte-for-byte; no line-ending conversion.
 catalog/** -text
 data/** -text

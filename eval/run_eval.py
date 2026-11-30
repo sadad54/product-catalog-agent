@@ -66,7 +66,7 @@ def run_engine(engine: HybridSearchEngine, queries: list[dict[str, str]]) -> lis
     rows = []
     for q in queries:
         res: SearchResult = engine.search(q["query"])
-        got = res.top.id if res.top and res.status != "no_results" else None
+        got = res.top.id if res.top else None
         rows.append({
             "query": q["query"], "expected": q["expected_id"], "got": got,
             "pass": got == q["expected_id"], "status": res.status, "reason": res.reason,
