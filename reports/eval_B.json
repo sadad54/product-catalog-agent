@@ -14,7 +14,7 @@
     "floor": 0.2,
     "max_options": 5
   },
-  "git": "98cc582",
+  "git": "843ac59",
   "top1": 18,
   "total": 20,
   "failing": [
@@ -23,9 +23,11 @@
   ],
   "auto_selected": 9,
   "auto_selected_wrong": [],
-  "needs_clarification": 11,
+  "needs_clarification": 10,
   "clarification_contains_expected": 9,
-  "no_results": [],
+  "no_results": [
+    "dynabolt"
+  ],
   "per_query": [
     {
       "query": "hex bolt m12 50",
@@ -269,11 +271,11 @@
     {
       "query": "dynabolt",
       "expected": "P-0007",
-      "got": "P-0043",
+      "got": null,
       "pass": false,
-      "status": "needs_clarification",
-      "reason": "below_tau",
-      "confidence": 0.422,
+      "status": "no_results",
+      "reason": "no_evidence",
+      "confidence": null,
       "expected_in_options": false,
       "top3": [
         "P-0043:0.422",

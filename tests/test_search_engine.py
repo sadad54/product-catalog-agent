@@ -151,3 +151,38 @@ async def test_asearch_matches_sync_search(engine):
     for q in ["hex bolt m12 50", "wd40", "TORQMAX", ""]:
         a, s = await engine.asearch(q), engine.search(q)
         assert (a.status, ids(a)) == (s.status, ids(s))
+
+
+# --------------------------------------------------------------------------- no evidence
+
+class FlatScorer:
+    """Every product equally (and weakly) similar, like an embedding model's
+    baseline similarity to an out-of-catalog query."""
+    name = "flat"
+    min_evidence = 0.30
+
+    def __init__(self, rows, value):
+        self._ids, self.value = [r["id"] for r in rows], value
+
+    def score(self, query):
+        return {i: self.value for i in self._ids}
+
+
+@pytest.mark.parametrize("value, status", [(0.25, "no_results"), (0.35, "needs_clarification")])
+def test_semantic_only_match_needs_the_scorers_minimum_evidence(catalog, value, status):
+    """Regression: with MiniLM, 'banana' (best cosine 0.20) used to become a
+    clarification about circuit breakers instead of no_results."""
+    rows = catalog.all()
+    res = HybridSearchEngine(rows, semantic=FlatScorer(rows, value)).search("banana")
+    assert res.status == status
+    assert (res.reason == "no_evidence") == (status == "no_results")
+
+
+def test_keyword_evidence_is_never_discarded_by_the_semantic_floor(catalog):
+    rows = catalog.all()
+    res = HybridSearchEngine(rows, semantic=FlatScorer(rows, 0.0)).search("CBL-PVC-25")
+    assert res.status != "no_results" and res.candidates[0].id == "P-0011"
+
+
+def test_each_backend_declares_its_own_evidence_floor():
+    assert TfidfScorer.min_evidence < 0.30   # TF-IDF cosines run ~3-4x lower than MiniLM's

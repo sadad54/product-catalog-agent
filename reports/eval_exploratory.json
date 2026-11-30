@@ -15,7 +15,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 11,
     "total": 20,
     "failing": [
@@ -194,7 +194,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -224,7 +224,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -252,7 +252,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -350,7 +350,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 13,
     "total": 20,
     "failing": [
@@ -366,12 +366,13 @@
     "auto_selected_wrong": [
       "disposable hand protection"
     ],
-    "needs_clarification": 5,
+    "needs_clarification": 4,
     "clarification_contains_expected": 4,
     "no_results": [
       "wd40",
       "elcb",
-      "rust loosener can"
+      "rust loosener can",
+      "fluorescent worker jacket"
     ],
     "per_query": [
       {
@@ -528,7 +529,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -558,7 +559,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -585,15 +586,16 @@
       {
         "query": "fluorescent worker jacket",
         "expected": "P-0052",
-        "got": "P-0031",
+        "got": null,
         "pass": false,
-        "status": "needs_clarification",
-        "reason": "below_tau",
-        "confidence": 0.318,
+        "status": "no_results",
+        "reason": "no_evidence",
+        "confidence": null,
         "expected_in_options": false,
         "top3": [
           "P-0031:0.318",
-          "P-0006:0.235"
+          "P-0006:0.235",
+          "P-0030:0.177"
         ]
       },
       {
@@ -685,7 +687,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 14,
     "total": 20,
     "failing": [
@@ -856,7 +858,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -885,7 +887,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -915,7 +917,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -1009,7 +1011,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 14,
     "total": 20,
     "failing": [
@@ -1182,7 +1184,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -1211,7 +1213,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -1241,7 +1243,7 @@
         "got": null,
         "pass": false,
         "status": "no_results",
-        "reason": "below_floor",
+        "reason": "no_evidence",
         "confidence": null,
         "expected_in_options": false,
         "top3": [
@@ -1335,7 +1337,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 18,
     "total": 20,
     "failing": [
@@ -1344,9 +1346,11 @@
     ],
     "auto_selected": 12,
     "auto_selected_wrong": [],
-    "needs_clarification": 8,
+    "needs_clarification": 7,
     "clarification_contains_expected": 6,
-    "no_results": [],
+    "no_results": [
+      "dynabolt"
+    ],
     "per_query": [
       {
         "query": "hex bolt m12 50",
@@ -1591,11 +1595,11 @@
       {
         "query": "dynabolt",
         "expected": "P-0007",
-        "got": "P-0043",
+        "got": null,
         "pass": false,
-        "status": "needs_clarification",
-        "reason": "margin_too_small",
-        "confidence": 0.843,
+        "status": "no_results",
+        "reason": "no_evidence",
+        "confidence": null,
         "expected_in_options": false,
         "top3": [
           "P-0043:0.843",
@@ -1666,7 +1670,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 18,
     "total": 20,
     "failing": [
@@ -1675,9 +1679,11 @@
     ],
     "auto_selected": 9,
     "auto_selected_wrong": [],
-    "needs_clarification": 11,
+    "needs_clarification": 10,
     "clarification_contains_expected": 9,
-    "no_results": [],
+    "no_results": [
+      "dynabolt"
+    ],
     "per_query": [
       {
         "query": "hex bolt m12 50",
@@ -1921,11 +1927,11 @@
       {
         "query": "dynabolt",
         "expected": "P-0007",
-        "got": "P-0043",
+        "got": null,
         "pass": false,
-        "status": "needs_clarification",
-        "reason": "below_tau",
-        "confidence": 0.422,
+        "status": "no_results",
+        "reason": "no_evidence",
+        "confidence": null,
         "expected_in_options": false,
         "top3": [
           "P-0043:0.422",
@@ -1993,7 +1999,7 @@
       "floor": 0.2,
       "max_options": 5
     },
-    "git": "98cc582",
+    "git": "843ac59",
     "top1": 18,
     "total": 20,
     "failing": [
@@ -2002,9 +2008,11 @@
     ],
     "auto_selected": 7,
     "auto_selected_wrong": [],
-    "needs_clarification": 13,
+    "needs_clarification": 12,
     "clarification_contains_expected": 11,
-    "no_results": [],
+    "no_results": [
+      "dynabolt"
+    ],
     "per_query": [
       {
         "query": "hex bolt m12 50",
@@ -2248,11 +2256,11 @@
       {
         "query": "dynabolt",
         "expected": "P-0007",
-        "got": "P-0043",
+        "got": null,
         "pass": false,
-        "status": "needs_clarification",
-        "reason": "below_tau",
-        "confidence": 0.422,
+        "status": "no_results",
+        "reason": "no_evidence",
+        "confidence": null,
         "expected_in_options": false,
         "top3": [
           "P-0043:0.422",

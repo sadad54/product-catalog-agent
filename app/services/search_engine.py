@@ -20,6 +20,7 @@ row can outweigh any bonus gap, which is exactly what MiniLM did in an
 exploratory run.
 
 Decision (see ``decide``):
+    no keyword hit and best raw cosine < scorer.min_evidence -> no_results
     best < FLOOR                              -> no_results
     best matched on a code shared by others   -> needs_clarification
     exact code on one row, exact name on another -> needs_clarification
@@ -172,6 +173,10 @@ class KeywordScorer:
 
 class SemanticScorer(Protocol):
     name: str
+    # Below this raw similarity, the best product is not evidence of a match.
+    # Per scorer, because scales differ: on out-of-catalog queries ("banana",
+    # "laptop") TF-IDF's best cosine is 0.03-0.09, MiniLM's is 0.20-0.39.
+    min_evidence: float
 
     def score(self, query: str) -> dict[str, float]:
         """Raw similarity per product id, in [0, 1]."""
@@ -194,6 +199,7 @@ class TfidfScorer:
     """
 
     name = "tfidf"
+    min_evidence = 0.10
 
     def __init__(self, rows: Sequence[Product]):
         self._ids = [r["id"] for r in rows]
@@ -212,13 +218,14 @@ class TfidfScorer:
 
 
 class EmbeddingScorer:
-    """Sentence-transformer cosine. Optional: needs ``requirements-embeddings.txt``.
+    """Sentence-transformer cosine (all-MiniLM-L6-v2): the default backend.
 
-    Used only for the exploratory comparison in the eval; the agent ships with
-    TF-IDF so it stays dependency-light and deterministic.
+    Matches paraphrases TF-IDF cannot ("hard hat with vents" -> Safety Helmet
+    Vented). TF-IDF remains available for a torch-free install.
     """
 
     name = "minilm"
+    min_evidence = 0.30
 
     def __init__(self, rows: Sequence[Product], model_name: str = "sentence-transformers/all-MiniLM-L6-v2"):
         from sentence_transformers import SentenceTransformer  # heavy, imported lazily
@@ -315,6 +322,12 @@ class HybridSearchEngine:
         # Exact code hits first (a rule, not a weight: see module docstring),
         # then score; ties go to stronger keyword evidence, then id.
         cands.sort(key=lambda x: (not x.exact_code, -x.score, -x.kw, x.id))
+        # No evidence at all: no keyword hit, and no product even a decent
+        # semantic match. Without this, an embedding model (which gives most
+        # text ~0.2-0.4 similarity to something) turns "banana" into a
+        # clarification about circuit breakers instead of no_results.
+        if not any(x.kw > 0 for x in cands) and max(sem_raw[i] for i in ids) < self.semantic.min_evidence:
+            return SearchResult(query, "no_results", "no_evidence", cands[:3])
         return self.decide(query, cands)
 
     def decide(self, query: str, ranked: list[Candidate]) -> SearchResult:

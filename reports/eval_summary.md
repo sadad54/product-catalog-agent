@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | baseline | 10/20 | - | - | armoured cable 6mm, TORQMAX, wd40, elcb, hard hat with vents, rust loosener can, disposable hand protection, fluorescent worker jacket, spike arrestor for switchboard, dynabolt |
 | A | 14/20 | 9 (0) | 8 (6) | elcb, hard hat with vents, rust loosener can, disposable hand protection, fluorescent worker jacket, dynabolt |
-| B | 18/20 | 9 (0) | 11 (9) | rust loosener can, dynabolt |
+| B | 18/20 | 9 (0) | 10 (9) | rust loosener can, dynabolt |
 
 **A -> B change:** semantic scorer: tfidf -> minilm (all formula numbers unchanged)
 
