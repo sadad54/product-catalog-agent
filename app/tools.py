@@ -24,7 +24,7 @@ from langchain_core.messages import ToolMessage
 from langchain_core.tools import BaseTool, InjectedToolCallId, tool
 from langgraph.prebuilt import InjectedState
 from langgraph.types import Command
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, WrapValidator
 
 from app.services.catalog_client import CatalogClient, ProductNotFoundError, canonical_category
 from app.services.formatting import fit_payload, to_json, truncate_at_sentence
@@ -32,7 +32,10 @@ from app.services.search_engine import Candidate, HybridSearchEngine, SearchResu
 from app.state import replace_shortlist
 
 Payload = dict[str, Any]
-QuantityArg = Union[int, float, str]
+# Pydantic would coerce JSON ``true`` to 1 before parse_quantity runs, so a
+# bool skips coercion and reaches parse_quantity, which rejects it.
+QuantityArg = Annotated[Union[int, float, str],
+                        WrapValidator(lambda v, coerce: v if isinstance(v, bool) else coerce(v))]
 
 MAX_QUANTITY = 10_000
 MAX_BATCH = 20
@@ -42,6 +45,37 @@ _CENT = Decimal("0.01")
 # product_not_found. Legacy ids are bare digits ("0090012"): those are looked up
 # exactly too, but a miss falls through to search, since "100" may be a rating.
 PRODUCT_ID_SHAPE = re.compile(r"\s*[Pp]-\d+\s*")
+
+
+def _message_text(msg: Any) -> str:
+    content = msg.get("content") if isinstance(msg, dict) else getattr(msg, "content", "")
+    if isinstance(content, list):
+        return " ".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in content)
+    return content or ""
+
+
+def _is_user_message(msg: Any) -> bool:
+    kind = msg.get("role") or msg.get("type") if isinstance(msg, dict) else getattr(msg, "type", None)
+    return kind in ("human", "user")
+
+
+def typed_by_user(state: Payload, *ids: str) -> bool:
+    """True if any of ``ids`` appears as a whole token in a user message.
+
+    This is how a direct id lookup tells an id the user typed (allowed) from
+    one the model made up (refused): the model can write any string into a
+    tool call, but it cannot write into the user's messages.
+    """
+    patterns = [re.compile(rf"(?<![A-Za-z0-9-]){re.escape(i.strip())}(?![A-Za-z0-9])", re.IGNORECASE)
+                for i in ids if i and i.strip()]
+    return any(pat.search(_message_text(m)) for m in state.get("messages") or [] if _is_user_message(m)
+               for pat in patterns)
+
+
+def unverified_id_error(product_id: str) -> Payload:
+    return error("unverified_product_id",
+                 f"'{product_id}' was not shown by a tool or typed by the user in this conversation.",
+                 "Search by the product's name or code, or ask the user which product they mean.")
 
 CLARIFY_QUESTIONS = {
     "duplicate_code": "More than one product uses the code '{query}'. Which one do you mean?",
@@ -185,6 +219,7 @@ def build_tools(catalog: CatalogClient, engine: HybridSearchEngine) -> list[Base
     async def search_products(
         query: str,
         tool_call_id: Annotated[str, InjectedToolCallId],
+        state: Annotated[dict, InjectedState],
         category: Optional[str] = None,
     ) -> Command | Payload:
         """Find products by name, description or product code.
@@ -209,6 +244,8 @@ def build_tools(catalog: CatalogClient, engine: HybridSearchEngine) -> list[Base
         except ProductNotFoundError:
             row = None
         if row is not None:
+            if row["id"] not in (state.get("seen_product_ids") or []) and not typed_by_user(state, row["id"], query):
+                return fit_payload(unverified_id_error(row["id"]))
             payload = {"status": "auto_selected", "confidence": 1.0, "matched_by": "product_id",
                        "product": {**product_summary(row), "description": row["description"]}}
             return reply(payload, tool_call_id, selected_product=product_summary(row),
@@ -240,11 +277,13 @@ def build_tools(catalog: CatalogClient, engine: HybridSearchEngine) -> list[Base
     def get_product_details(
         product_id: str,
         tool_call_id: Annotated[str, InjectedToolCallId],
+        state: Annotated[dict, InjectedState],
     ) -> Command | Payload:
         """Full details (price, stock, description) for one product id.
 
-        Call this after the user picks one of the options a search returned.
-        The product becomes the selected product.
+        Call this after the user picks one of the options a search returned,
+        or when the user typed a product id. The product becomes the selected
+        product. Ids from neither source are refused.
 
         Args:
             product_id: the product's id, e.g. "P-0018" (not its code).
@@ -254,6 +293,8 @@ def build_tools(catalog: CatalogClient, engine: HybridSearchEngine) -> list[Base
         except ProductNotFoundError:
             return fit_payload(error("product_not_found", f"No product has the id '{product_id}'.",
                                      "Search for the product by name or code to find its id."))
+        if row["id"] not in (state.get("seen_product_ids") or []) and not typed_by_user(state, row["id"], product_id):
+            return fit_payload(unverified_id_error(row["id"]))
         payload = {"status": "ok", **product_summary(row), "description": row["description"]}
         return reply(payload, tool_call_id, selected_product=product_summary(row),
                      seen_product_ids=[row["id"]])

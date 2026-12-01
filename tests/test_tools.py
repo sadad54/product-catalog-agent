@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from langchain_core.messages import AIMessage, HumanMessage
 
 from app.services.catalog_client import CatalogClient
 from app.state import add_shortlist_items
@@ -10,6 +11,11 @@ from app.tools import build_tools, parse_quantity, InvalidQuantity
 from tests.fakes import run_tool
 
 SEEN = {"seen_product_ids": ["P-0001", "P-0053", "P-0018", "0090012", "P-0011"]}
+
+
+def said(text: str) -> dict:
+    """State in which the user typed ``text``."""
+    return {"messages": [HumanMessage(text)]}
 
 
 # --------------------------------------------------------------------------- search_products
@@ -44,7 +50,7 @@ async def test_search_clarification_owns_the_question(tools):
 async def test_search_by_product_id_is_an_exact_lookup(tools, query, expected):
     """Regression: scorers only see names and codes, so "P-0046" used to
     return five unrelated products (seen in a live demo run)."""
-    payload, update = await run_tool(tools["search_products"], query=query)
+    payload, update = await run_tool(tools["search_products"], said(f"details for {query}"), query=query)
     assert payload["status"] == "auto_selected" and payload["matched_by"] == "product_id"
     assert payload["product"]["id"] == expected
     assert update["seen_product_ids"] == [expected]
@@ -87,21 +93,21 @@ async def test_search_unknown_category(tools):
 # --------------------------------------------------------------------------- get_product_details
 
 async def test_details_include_price_stock_description_and_select(tools):
-    payload, update = await run_tool(tools["get_product_details"], product_id="P-0018")
+    payload, update = await run_tool(tools["get_product_details"], said("tell me about P-0018"), product_id="P-0018")
     assert payload["price"] == 1.55 and payload["stock"] == 350 and "Brass" in payload["description"]
     assert update["selected_product"]["id"] == "P-0018" and update["seen_product_ids"] == ["P-0018"]
 
 
 async def test_details_null_stock_and_null_price_are_explained(tools):
-    p8, _ = await run_tool(tools["get_product_details"], product_id="P-0008")
+    p8, _ = await run_tool(tools["get_product_details"], SEEN | {"seen_product_ids": ["P-0008"]}, product_id="P-0008")
     assert p8["stock"] is None and p8["stock_note"] == "Stock level unknown"
-    p53, _ = await run_tool(tools["get_product_details"], product_id="P-0053")
+    p53, _ = await run_tool(tools["get_product_details"], SEEN, product_id="P-0053")
     assert p53["price"] is None and "on request" in p53["price_note"]
 
 
 async def test_details_tolerate_whitespace_and_case_and_legacy_ids(tools):
     for pid in ["  p-0001 ", "0090012"]:
-        payload, _ = await run_tool(tools["get_product_details"], product_id=pid)
+        payload, _ = await run_tool(tools["get_product_details"], said(f"what is {pid.strip()}?"), product_id=pid)
         assert payload["status"] == "ok"
 
 
@@ -112,9 +118,41 @@ async def test_details_product_not_found(tools):
 
 
 async def test_details_truncate_the_long_row(tools):
-    payload, _ = await run_tool(tools["get_product_details"], product_id="P-0061")
+    payload, _ = await run_tool(tools["get_product_details"], said("P-0061 please"), product_id="P-0061")
     assert payload["description_truncated"] is True and payload["description_full_length"] == 3635
     assert payload["price"] == 88.0 and payload["stock"] == 95  # decision fields survive
+
+
+# --------------------------------------------------------------------------- id provenance
+# A direct id lookup accepts an id only if a tool showed it or the user typed it.
+# Otherwise the model could launder an invented id: look it up, get it marked
+# as seen, then add it.
+
+@pytest.mark.parametrize("tool_name, arg", [("get_product_details", "product_id"), ("search_products", "query")])
+async def test_direct_lookup_refuses_an_id_nobody_showed_or_typed(tools, tool_name, arg):
+    state = {"messages": [HumanMessage("I need a heavy duty bolt"),
+                          AIMessage("P-0002 might be it")]}           # the model's words do not count
+    payload, update = await run_tool(tools[tool_name], state, **{arg: "P-0002"})
+    assert payload["error_type"] == "unverified_product_id" and update == {}
+
+
+async def test_details_accept_an_id_a_search_showed(tools):
+    payload, update = await run_tool(tools["get_product_details"], SEEN, product_id="P-0018")
+    assert payload["status"] == "ok" and update["seen_product_ids"] == ["P-0018"]
+
+
+async def test_typed_id_must_match_as_a_whole_token(tools):
+    payload, _ = await run_tool(tools["get_product_details"], said("order ref XP-00460"), product_id="P-0046")
+    assert payload["error_type"] == "unverified_product_id"
+
+
+async def test_laundering_an_invented_id_fails_end_to_end(tools):
+    """The gap the write-up used to list: details lookup, then add."""
+    state = said("add a heavy duty bolt")
+    details, update = await run_tool(tools["get_product_details"], state, product_id="P-0002")
+    assert details["error_type"] == "unverified_product_id"
+    added, _ = await run_tool(tools["add_to_shortlist"], state | update, product_id="P-0002", quantity=1)
+    assert added["error_type"] == "unverified_product_id"
 
 
 # --------------------------------------------------------------------------- add_to_shortlist
@@ -126,9 +164,9 @@ async def test_add_returns_command_with_catalog_facts(tools):
                                     "unit_price": 1.85, "currency": "MYR", "uom": "PCS", "quantity": 3}]
 
 
-# JSON true is coerced to 1 by the tool's pydantic schema before our validator
-# runs; parse_quantity itself rejects bools (see test_parse_quantity_rejects).
-@pytest.mark.parametrize("qty", [0, -3, 2.5, "abc", "", 10_001])
+# True/False matter because pydantic would coerce JSON true to 1; QuantityArg
+# lets bools through uncoerced so parse_quantity can reject them.
+@pytest.mark.parametrize("qty", [0, -3, 2.5, "abc", "", 10_001, True, False])
 async def test_add_invalid_quantity(tools, qty):
     payload, update = await run_tool(tools["add_to_shortlist"], SEEN, product_id="P-0001", quantity=qty)
     assert payload["error_type"] == "invalid_quantity" and update == {}
@@ -164,6 +202,13 @@ async def test_batch_adds_all_and_reducer_merges_duplicates(tools):
     assert payload["status"] == "added" and len(payload["added"]) == 3
     merged = add_shortlist_items(None, update["shortlist"])
     assert {x["id"]: x["quantity"] for x in merged} == {"P-0001": 7, "P-0018": 3}
+
+
+async def test_batch_rejects_a_boolean_quantity(tools):
+    payload, update = await run_tool(tools["add_items_to_shortlist"], SEEN,
+                                     items=[{"product_id": "P-0001", "quantity": True}])
+    assert payload["error_type"] == "batch_rejected" and update == {}
+    assert payload["problems"][0]["error_type"] == "invalid_quantity"
 
 
 async def test_batch_is_all_or_nothing(tools):

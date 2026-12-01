@@ -98,6 +98,29 @@ async def test_invented_id_is_rejected(make_agent):
     assert not r.get("shortlist")
 
 
+async def test_invented_id_cannot_be_laundered_through_a_details_lookup(make_agent):
+    agent, _ = make_agent([
+        ai_tools(call("get_product_details", "1", product_id="P-0002")),
+        ai_tools(call("add_to_shortlist", "2", product_id="P-0002", quantity=1)),
+        ai_text("Let me search first."),
+    ])
+    r = await say(agent, "add a heavy duty bolt")
+    assert tool_payloads(r, "get_product_details")[-1]["error_type"] == "unverified_product_id"
+    assert tool_payloads(r, "add_to_shortlist")[-1]["error_type"] == "unverified_product_id"
+    assert "P-0002" not in (r.get("seen_product_ids") or []) and not r.get("shortlist")
+
+
+async def test_an_id_the_user_typed_can_be_added(make_agent):
+    agent, _ = make_agent([
+        ai_tools(call("get_product_details", "1", product_id="P-0002")),
+        ai_tools(call("add_to_shortlist", "2", product_id="P-0002", quantity=2)),
+        ai_text("Added."),
+    ])
+    r = await say(agent, "add 2 of P-0002")
+    assert tool_payloads(r, "add_to_shortlist")[-1]["status"] == "added"
+    assert r["shortlist"][0]["id"] == "P-0002"
+
+
 async def test_threads_are_isolated(make_agent):
     agent, _ = make_agent([
         ai_tools(call("search_products", "1", query="CBL-PVC-25")),

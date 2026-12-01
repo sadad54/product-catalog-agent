@@ -70,7 +70,7 @@ def run_baseline(queries: list[dict[str, str]]) -> list[Row]:
 
 async def _tool_payload(tool, query: str) -> dict[str, Any]:
     """Invoke the tool the way ToolNode does and return the JSON it sends the model."""
-    out = await tool.ainvoke({"type": "tool_call", "id": "eval", "name": tool.name, "args": {"query": query}})
+    out = await tool.ainvoke({"type": "tool_call", "id": "eval", "name": tool.name, "args": {"query": query, "state": {"messages": []}}})
     msg = out.update["messages"][0] if hasattr(out, "update") else out
     return json.loads(msg.content)
 
