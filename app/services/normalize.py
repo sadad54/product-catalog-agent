@@ -22,7 +22,7 @@ import unicodedata
 
 _DASHES = dict.fromkeys(map(ord, "‐‑‒–—―−﹘﹣－"), "-")
 
-# Unit words -> symbol. Generic SI / trade units only (disclosed in WRITEUP).
+# Unit words -> symbol. Generic SI / trade units only (no synonym table: WRITEUP.docx, section c).
 _UNIT_WORDS = {
     "watt": "w", "watts": "w",
     "amp": "a", "amps": "a", "ampere": "a", "amperes": "a",

@@ -51,7 +51,7 @@ Status = Literal["auto_selected", "needs_clarification", "no_results"]
 
 @dataclass(frozen=True)
 class SearchConfig:
-    """Every number in the formula, in one place. See WRITEUP.md section 1."""
+    """Every number in the formula, in one place. See WRITEUP.docx, section a."""
 
     w_kw: float = 0.5
     w_sem: float = 0.5

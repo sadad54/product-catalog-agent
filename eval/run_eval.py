@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUERIES = ROOT / "eval" / "queries.json"
 REPORTS = ROOT / "reports"
 
-# The single change between A and B (reasoning in WRITEUP.md, section 3).
+# The single change between A and B (reasoning in WRITEUP.docx, section c).
 TUNING_CHANGE = "semantic scorer: tfidf -> minilm (all formula numbers unchanged)"
 
 Row = dict[str, Any]

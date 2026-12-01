@@ -12,7 +12,7 @@ plus one key of our own:
     seen_product_ids:  Annotated[list[str], add_seen_ids]
         Every id a tool has actually shown in this conversation. It is the
         evidence ``add_to_shortlist`` checks before accepting an id
-        (WRITEUP.md, question 4).
+        (WRITEUP.docx, section d).
 
 Reducers are pure functions: they never mutate their inputs, so a checkpoint
 taken before an update stays exactly as it was.

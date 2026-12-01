@@ -17,7 +17,7 @@ from app.services.search_engine import HybridSearchEngine, make_semantic_scorer
 from app.state import CatalogState
 from app.tools import build_tools
 
-DEFAULT_MODEL = "anthropic:claude-sonnet-5-5"
+DEFAULT_MODEL = "groq:openai/gpt-oss-120b"  # the demo model; needs GROQ_API_KEY
 DEFAULT_SEMANTIC = "minilm"
 
 SYSTEM_PROMPT = """\

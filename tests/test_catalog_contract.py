@@ -1,7 +1,7 @@
 """What CatalogService actually does, as opposed to what its signature says.
 
 Each test asserts the *observed* (defective) behaviour and is named after it,
-so this file is the evidence for WRITEUP.md question 2. If the vendor fixes a
+so this file is the evidence for WRITEUP.docx section b. If the vendor fixes a
 defect, its test fails, and we know to revisit the workaround.
 """
 
